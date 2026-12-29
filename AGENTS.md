@@ -1,0 +1,22 @@
+# Project standards
+
+- University group course project: keep it simple, easy to explain to teammates, and prioritize simplicity over app quality.
+- Use fundamental Python concepts only. No type hints.
+- Standard library only: no pip installs, no virtualenv setup.
+- No `lambda`. `sorted` is allowed (use `key=Student.average`, not a lambda).
+- Use f-strings only, no `.format()` or `%`.
+- Use `for` loops only, no `while` loops.
+- Store data in a plain text file, not JSON.
+- At least one class. Use a single `Student` class with `__init__`, attributes, and methods. No inheritance, no extra dunder methods.
+- Avoid global state. Module-level constants are allowed; pass data as arguments otherwise.
+- Use `try/except` for missing or corrupt data files and invalid input.
+- Split the code into small modules with clear names, one concern per file.
+- Do not add any comments or docstrings in the codebase.
+- Keep logic inside functions short and easily explainable.
+- Tkinter UI: single window, `grid` layout everywhere, no popups, `Listbox` for the student list, read-only `Text` area for the report card.
+- Auto-save after every add, update, or delete. No Save button.
+- Data file format: one student per line, `|` separated, marks as `Subject=Mark`, e.g. `Ali|Math=85|English=72`.
+- Subjects are fixed in `config.py`: Math, English, Science, History, Computer.
+- Grade bands: >=80 A, >=70 B, >=60 C, >=50 D, else F.
+- Grade points: A=4.0, B=3.0, C=2.0, D=1.0, F=0.0. GPA is the average of subject grade points, rounded to 2 decimals.
+- Report card shows each subject mark and grade, total, average, overall grade, and GPA.
