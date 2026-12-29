@@ -1,4 +1,4 @@
-from tkinter import Frame, Label, Entry, Button, Listbox, Text, END
+from tkinter import Frame, Label, Entry, Button, Listbox, Text, END, messagebox
 
 from config import SUBJECTS
 from reports import build_report
@@ -40,10 +40,6 @@ class App:
         row += 1
         Button(self.form, text="Delete", command=self.delete_student).grid(row=row, column=0, pady=5)
         Button(self.form, text="Clear", command=self.clear_form).grid(row=row, column=1, pady=5)
-
-        row += 1
-        self.message_label = Label(self.form, text="", fg="red")
-        self.message_label.grid(row=row, column=0, columnspan=2, sticky="w")
 
     def build_list(self):
         self.list_frame = Frame(self.window)
@@ -105,19 +101,19 @@ class App:
     def add_student(self):
         name = self.name_entry.get().strip()
         if name == "":
-            self.show_message("Name cannot be empty.")
+            messagebox.showerror("Error", "Name cannot be empty.")
             return
         if name in self.students:
-            self.show_message("A student with this name already exists.")
+            messagebox.showerror("Error", "A student with this name already exists.")
             return
         try:
             marks = self.get_marks()
         except ValueError as error:
-            self.show_message(str(error))
+            messagebox.showerror("Invalid mark", str(error))
             return
         self.students[name] = Student(name, marks)
         if not save_students(self.students):
-            self.show_message("Could not save data.")
+            messagebox.showerror("Error", "Could not save data.")
             return
         self.refresh_list()
         self.clear_form()
@@ -125,16 +121,16 @@ class App:
     def update_student(self):
         student = self.get_selected()
         if student is None:
-            self.show_message("Select a student first.")
+            messagebox.showerror("Error", "Select a student first.")
             return
         try:
             marks = self.get_marks()
         except ValueError as error:
-            self.show_message(str(error))
+            messagebox.showerror("Invalid mark", str(error))
             return
         student.marks = marks
         if not save_students(self.students):
-            self.show_message("Could not save data.")
+            messagebox.showerror("Error", "Could not save data.")
             return
         self.refresh_list()
         self.clear_form()
@@ -142,17 +138,14 @@ class App:
     def delete_student(self):
         student = self.get_selected()
         if student is None:
-            self.show_message("Select a student first.")
+            messagebox.showerror("Error", "Select a student first.")
             return
         del self.students[student.name]
         if not save_students(self.students):
-            self.show_message("Could not save data.")
+            messagebox.showerror("Error", "Could not save data.")
             return
         self.refresh_list()
         self.clear_form()
-
-    def show_message(self, text):
-        self.message_label.config(text=text)
 
     def clear_form(self):
         self.name_entry.config(state="normal")
@@ -161,7 +154,6 @@ class App:
             entry.delete(0, END)
         self.listbox.selection_clear(0, END)
         self.show_report("")
-        self.show_message("")
 
     def show_report(self, content):
         self.report_text.config(state="normal")
