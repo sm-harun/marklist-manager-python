@@ -2,7 +2,7 @@ from grading import grade_for
 
 
 def build_report(student, subjects):
-    lines = ["REPORT CARD", f"Name: {student.name}", ""]
+    lines = [f"Name: {student.name}", ""]
     for subject in subjects:
         mark = student.subject_total(subject)
         lines.append(f"{subject}: {mark} ({grade_for(mark)})")
