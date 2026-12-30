@@ -1,16 +1,14 @@
-from config import SUBJECTS
 from grading import grade_for
 
 
-def build_report(student):
+def build_report(student, subjects):
     lines = ["REPORT CARD", f"Name: {student.name}", ""]
-    for subject in SUBJECTS:
-        if subject in student.marks:
-            mark = student.marks[subject]
-            lines.append(f"{subject}: {mark} ({grade_for(mark)})")
+    for subject in subjects:
+        mark = student.subject_total(subject)
+        lines.append(f"{subject}: {mark} ({grade_for(mark)})")
     lines.append("")
-    lines.append(f"Total: {student.total()} / {len(SUBJECTS) * 100}")
-    lines.append(f"Average: {student.average()}")
-    lines.append(f"Grade: {student.grade()}")
-    lines.append(f"GPA: {student.gpa()}")
+    lines.append(f"Total: {student.total(subjects)} / {len(subjects) * 100}")
+    lines.append(f"Average: {student.average(subjects)}")
+    lines.append(f"Grade: {student.grade(subjects)}")
+    lines.append(f"GPA: {student.gpa(subjects)}")
     return "\n".join(lines)

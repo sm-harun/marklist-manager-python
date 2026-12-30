@@ -1,4 +1,3 @@
-from config import SUBJECTS
 from grading import GRADE_POINTS, grade_for
 
 
@@ -10,31 +9,42 @@ class Student:
         else:
             self.marks = marks
 
-    def add_mark(self, subject, mark):
-        self.marks[subject] = mark
+    def set_marks(self, subject, components):
+        self.marks[subject] = components
 
-    def total(self):
-        return sum(self.marks.values())
-
-    def average(self):
-        if len(self.marks) == 0:
+    def subject_total(self, subject):
+        if subject not in self.marks:
             return 0
-        return round(self.total() / len(self.marks), 2)
+        total = 0
+        for value in self.marks[subject]:
+            total += value
+        return total
 
-    def grade(self):
-        return grade_for(self.average())
+    def total(self, subjects):
+        total = 0
+        for subject in subjects:
+            total += self.subject_total(subject)
+        return total
 
-    def gpa(self):
-        if len(self.marks) == 0:
+    def average(self, subjects):
+        if len(subjects) == 0:
+            return 0
+        return round(self.total(subjects) / len(subjects), 2)
+
+    def grade(self, subjects):
+        return grade_for(self.average(subjects))
+
+    def gpa(self, subjects):
+        if len(subjects) == 0:
             return 0
         total_points = 0
-        for mark in self.marks.values():
-            total_points += GRADE_POINTS[grade_for(mark)]
-        return round(total_points / len(self.marks), 2)
+        for subject in subjects:
+            total_points += GRADE_POINTS[grade_for(self.subject_total(subject))]
+        return round(total_points / len(subjects), 2)
 
     def to_line(self):
         parts = [self.name]
-        for subject in SUBJECTS:
-            if subject in self.marks:
-                parts.append(f"{subject}={self.marks[subject]}")
+        for subject in sorted(self.marks):
+            values = self.marks[subject]
+            parts.append(f"{subject}={values[0]},{values[1]},{values[2]},{values[3]}")
         return "|".join(parts)
