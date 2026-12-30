@@ -1,5 +1,3 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
-
 # marklist-manager
 
 Marklist management and automatic report card calculations built with Python and tkinter.
